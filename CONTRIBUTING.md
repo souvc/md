@@ -21,7 +21,7 @@
 ## 前置条件
 
 - **Node.js ≥ 22.22.2**（见 `.nvmrc`）
-- **pnpm ≥ 10**
+- **pnpm 12**（版本由根目录 `package.json` 的 `packageManager` 固定，可用 `corepack enable` 自动启用）
 
 ## 快速开始
 
@@ -39,6 +39,7 @@
 | `@md/shared`     | `packages/shared`     | 共享配置、类型与工具                                 |
 | `@md/config`     | `packages/config`     | 共享 TypeScript 配置                                 |
 | `@doocs/md-cli`  | `packages/md-cli`     | CLI（托管构建产物）                                  |
+| `@doocs/dsh-md`  | `apps/dsh`            | DeepSeek Harness 插件                                |
 | `@md/mcp-server` | `packages/mcp-server` | MCP 服务                                             |
 
 独立示例（不在 pnpm workspace 内）：`docs/examples/wechat-openapi-worker/`。
@@ -82,6 +83,7 @@ pnpm web dev
    ```bash
    pnpm run lint        # ESLint + Prettier
    pnpm run type-check  # TypeScript 类型检查
+   pnpm run test        # 单元测试
    pnpm web build       # 产物验证
    ```
 
@@ -152,7 +154,7 @@ feat(editor): add custom keyboard shortcuts
 2. **保持小而聚焦**：一个 PR 只做一件事，方便审阅。
 3. **确保测试**：新增/变更功能需自测，确保没问题。
 4. **更新文档**：公共 API 或行为变更必须同步更新文档。
-5. **CI 通过**：PR 必须通过所有 CI 检查（类型、lint、单测、构建）。
+5. **CI 通过**：PR 必须通过所有 CI 检查（lint、类型检查、单元测试）。
 6. **等待审核**：维护者会在 1 ～ 3 个工作日内回复。请耐心等待并根据建议进行修订。
 
 ## Issue 报告
